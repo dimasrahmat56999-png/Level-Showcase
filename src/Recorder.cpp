@@ -280,7 +280,7 @@ void Recorder::addInfoCard() {
 
     auto* card = CCLayerColor::create({0, 0, 0, 150}, width, height);
     card->setCascadeOpacityEnabled(true);
-    for (auto* l : {static_cast<CCNode*>(name), static_cast<CCNode*>(by), static_cast<CCNode*>(info)}) {
+    for (auto* l : {name, by, info}) {
         l->setAnchorPoint({0.f, .5f});
         l->setCascadeOpacityEnabled(true);
         card->addChild(l);
