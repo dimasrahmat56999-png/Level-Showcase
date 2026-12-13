@@ -1,0 +1,55 @@
+{
+	"geode": "5.0.0",
+	"gd": {
+		"win": "2.2081",
+		"android": "2.2081"
+	},
+	"id": "yourname.level-showcase",
+	"name": "Level Showcase",
+	"version": "v1.0.0",
+	"developer": "YourName",
+	"description": "Showcase any level and export the run to a video, straight from the pause menu.",
+	"tags": ["utility", "enhancement", "interface"],
+	"settings": {
+		"ffmpeg-path": {
+			"type": "string",
+			"name": "FFmpeg Path",
+			"description": "Path to <cy>ffmpeg.exe</c>. Leave as <cg>ffmpeg</c> if it is on your PATH. Needed for video export on Windows.",
+			"default": "ffmpeg",
+			"platforms": ["win"]
+		},
+		"crf": {
+			"type": "int",
+			"name": "Video Quality (CRF)",
+			"description": "x264 quality. <cg>Lower = better quality</c> and bigger files. 18 is visually lossless, 23 is the FFmpeg default.",
+			"default": 18,
+			"min": 0,
+			"max": 35,
+			"control": {
+				"slider": true,
+				"input": true
+			},
+			"platforms": ["win"]
+		},
+		"mux-audio": {
+			"type": "bool",
+			"name": "Add Level Song",
+			"description": "After export, mux the level's song into the video (best effort, assumes one uninterrupted run from the start of the level).",
+			"default": true,
+			"platforms": ["win"]
+		},
+		"android-bitrate": {
+			"type": "int",
+			"name": "Bitrate (Mbps)",
+			"description": "Video bitrate for the hardware encoder on Android.",
+			"default": 16,
+			"min": 2,
+			"max": 60,
+			"control": {
+				"slider": true,
+				"input": true
+			},
+			"platforms": ["android"]
+		}
+	}
+}
