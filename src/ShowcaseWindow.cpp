@@ -1,4 +1,5 @@
 #include "ShowcaseWindow.hpp"
+#include "PathUtil.hpp"
 
 using namespace geode::prelude;
 
@@ -190,10 +191,11 @@ void ShowcaseWindow::onInfoCard(CCObject* sender) {
 }
 
 void ShowcaseWindow::onFolder(CCObject*) {
-    auto dir = Mod::get()->getSaveDir() / "videos";
     std::error_code ec;
-    std::filesystem::create_directories(dir, ec);
-    geode::utils::file::openFolder(dir);
+    std::filesystem::create_directories(toStdPath(Mod::get()->getSaveDir()) / "videos", ec);
+    // pass Geode's own path type straight to Geode's API
+    auto native = Mod::get()->getSaveDir() / "videos";
+    geode::utils::file::openFolder(native);
 }
 
 void ShowcaseWindow::onMain(CCObject*) {

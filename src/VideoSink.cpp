@@ -1,4 +1,5 @@
 #include "VideoSink.hpp"
+#include "PathUtil.hpp"
 
 #include <thread>
 #include <vector>
@@ -106,8 +107,8 @@ namespace {
             m_final = output;
             m_tmp = output;
             m_tmp.replace_extension(".tmp.mp4");
-            m_log = Mod::get()->getSaveDir() / "ffmpeg.log";
-            m_muxLog = Mod::get()->getSaveDir() / "ffmpeg-mux.log";
+            m_log = toStdPath(Mod::get()->getSaveDir()) / "ffmpeg.log";
+            m_muxLog = toStdPath(Mod::get()->getSaveDir()) / "ffmpeg-mux.log";
             m_frameBytes = static_cast<size_t>(w) * h * 4;
 
             SECURITY_ATTRIBUTES sa{ sizeof(sa), nullptr, TRUE };
@@ -191,7 +192,7 @@ namespace {
                         fs::remove(fin, ec2);
                         fs::rename(tmp, fin, ec2);
                     }
-                    msg = geode::utils::string::pathToString(fin.filename());
+                    msg = toUtf8(fin.filename());
                 }
 
                 geode::queueInMainThread([done, ok, msg]() { done(ok, msg); });
@@ -374,7 +375,7 @@ namespace {
                 if (!st->started) ok = false;
                 destroy(*st);
 
-                std::string msg = ok ? out.filename().string() : "The encoder produced no video.";
+                std::string msg = ok ? toUtf8(out.filename()) : "The encoder produced no video.";
                 geode::queueInMainThread([done, ok, msg]() { done(ok, msg); });
             }).detach();
         }

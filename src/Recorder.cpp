@@ -1,4 +1,5 @@
 #include "Recorder.hpp"
+#include "PathUtil.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -78,7 +79,7 @@ namespace {
             return fs::path(p);
         }
         std::string name = LevelTools::getAudioFileName(level->m_audioTrack);
-        return dirs::getResourcesDir() / name;
+        return toStdPath(dirs::getResourcesDir()) / name;
     }
 #endif
 }
@@ -119,7 +120,7 @@ bool Recorder::start(ShowcaseConfig const& cfg) {
     m_w = static_cast<int>(px.width);
     m_h = static_cast<int>(px.height);
 
-    auto dir = Mod::get()->getSaveDir() / "videos";
+    auto dir = toStdPath(Mod::get()->getSaveDir()) / "videos";
     std::error_code ec;
     fs::create_directories(dir, ec);
     std::string levelName = pl->m_level ? std::string(pl->m_level->m_levelName) : std::string("level");
